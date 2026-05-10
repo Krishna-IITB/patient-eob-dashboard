@@ -11,6 +11,21 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Friendly root route so visitors to localhost:4000 see something useful
+// instead of "Cannot GET /". Documents the available endpoints.
+app.get("/", (_req, res) => {
+  res.json({
+    name: "Patient Benefits & EOB API",
+    endpoints: [
+      "GET /api/patients",
+      "GET /api/patients/:id",
+      "GET /api/patients/:id/eobs/:eobId",
+    ],
+  });
+});
+
+
+
 // Load mock data once at startup. In a real app this would be a DB call.
 const dataPath = join(__dirname, "data.json");
 const { patients } = JSON.parse(await readFile(dataPath, "utf-8"));

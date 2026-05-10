@@ -64,7 +64,9 @@ npm run dev
 
 Then open **http://localhost:5173**.
 
-The API is served on **http://localhost:4000**.
+The API is served on **http://localhost:4000** — try 
+[http://localhost:4000/api/patients](http://localhost:4000/api/patients) 
+to see the patient list endpoint.
 
 ### Running them separately
 
